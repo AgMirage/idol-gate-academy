@@ -1,1 +1,152 @@
-[]
+[
+ {
+  "name": "The Fourth SSS",
+  "rarity": "SSR",
+  "scenario": "F-Rank Debut"
+ },
+ {
+  "name": "Song for a Queen",
+  "rarity": "SSR",
+  "scenario": "F-Rank Debut"
+ },
+ {
+  "name": "Rank #1",
+  "rarity": "SR",
+  "scenario": "F-Rank Debut"
+ },
+ {
+  "name": "Unmasked",
+  "rarity": "SR",
+  "scenario": "F-Rank Debut"
+ },
+ {
+  "name": "Wildfire Rises",
+  "rarity": "R",
+  "scenario": "F-Rank Debut"
+ },
+ {
+  "name": "The Quiet Legend",
+  "rarity": "R",
+  "scenario": "F-Rank Debut"
+ },
+ {
+  "name": "Crown Star's New Face",
+  "rarity": "R",
+  "scenario": "F-Rank Debut"
+ },
+ {
+  "name": "Midnight Sings Again",
+  "rarity": "R",
+  "scenario": "F-Rank Debut"
+ },
+ {
+  "name": "Silver Bell Cracks",
+  "rarity": "R",
+  "scenario": "F-Rank Debut"
+ },
+ {
+  "name": "Gate Break",
+  "rarity": "N",
+  "scenario": "F-Rank Debut"
+ },
+ {
+  "name": "Song for a Queen",
+  "rarity": "SSR",
+  "scenario": "Gate-Born"
+ },
+ {
+  "name": "Monster on Stage",
+  "rarity": "SSR",
+  "scenario": "Gate-Born"
+ },
+ {
+  "name": "Two of a Kind",
+  "rarity": "SR",
+  "scenario": "Gate-Born"
+ },
+ {
+  "name": "Unmasked",
+  "rarity": "SR",
+  "scenario": "Gate-Born"
+ },
+ {
+  "name": "Passing for Human",
+  "rarity": "R",
+  "scenario": "Gate-Born"
+ },
+ {
+  "name": "Human Enough",
+  "rarity": "R",
+  "scenario": "Gate-Born"
+ },
+ {
+  "name": "Envoy of Music",
+  "rarity": "R",
+  "scenario": "Gate-Born"
+ },
+ {
+  "name": "Bring Selin Home",
+  "rarity": "R",
+  "scenario": "Gate-Born"
+ },
+ {
+  "name": "Midnight Sings Again",
+  "rarity": "R",
+  "scenario": "Gate-Born"
+ },
+ {
+  "name": "Gate Break",
+  "rarity": "N",
+  "scenario": "Gate-Born"
+ },
+ {
+  "name": "Song for a Queen",
+  "rarity": "SSR",
+  "scenario": "Play as the Cast"
+ },
+ {
+  "name": "Your Song, Your Secret",
+  "rarity": "SSR",
+  "scenario": "Play as the Cast"
+ },
+ {
+  "name": "Rank #1",
+  "rarity": "SR",
+  "scenario": "Play as the Cast"
+ },
+ {
+  "name": "Unmasked",
+  "rarity": "SR",
+  "scenario": "Play as the Cast"
+ },
+ {
+  "name": "Wildfire Rises",
+  "rarity": "R",
+  "scenario": "Play as the Cast"
+ },
+ {
+  "name": "Crown Star's New Face",
+  "rarity": "R",
+  "scenario": "Play as the Cast"
+ },
+ {
+  "name": "Midnight Sings Again",
+  "rarity": "R",
+  "scenario": "Play as the Cast"
+ },
+ {
+  "name": "Silver Bell Cracks",
+  "rarity": "R",
+  "scenario": "Play as the Cast"
+ },
+ {
+  "name": "Bring Selin Home",
+  "rarity": "R",
+  "scenario": "Play as the Cast"
+ },
+ {
+  "name": "Gate Break",
+  "rarity": "N",
+  "scenario": "Play as the Cast"
+ }
+]

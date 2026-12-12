@@ -593,7 +593,10 @@ addEventListener('keydown', e => {
 function buildEndings(list) {
   const g = $('#endGrid');
   if (!list.length) { g.innerHTML = `<div class="end-soon"><div class="lock">🔒</div><b>Endings unlock soon</b><span>They'll show up here as locked cards once the story is out. You unlock them by playing.</span></div>`; return; }
-  g.innerHTML = list.map((e, k) => `<div class="end locked${e.rarity ? ' ' + e.rarity.toLowerCase() : ''}"><div class="lock">🔒</div><small>${e.rarity ? esc(e.rarity) + ' · ' : ''}${esc(e.scenario || 'Ending ' + (k + 1))}</small><span>${esc(e.name)}</span></div>`).join('');
+  const card = (e, k) => `<div class="end locked${e.rarity ? ' ' + e.rarity.toLowerCase() : ''}"><div class="lock">🔒</div><small>${e.rarity ? esc(e.rarity) : 'Ending ' + (k + 1)}</small><span>${esc(e.name)}</span></div>`;
+  const groups = []; list.forEach(e => { const sc = e.scenario || ''; let gr = groups.find(x => x.sc === sc); if (!gr) groups.push(gr = { sc, items: [] }); gr.items.push(e); });
+  g.innerHTML = groups.map(gr => { const n = r => gr.items.filter(e => e.rarity === r).length; const tally = ['SSR', 'SR', 'R', 'N'].filter(n).map(r => n(r) + ' ' + r).join(' · ');
+    return `${gr.sc ? `<div class="end-head"><h3>${esc(gr.sc)}</h3><span>${gr.items.length} endings · ${tally}</span></div>` : ''}${gr.items.map(card).join('')}`; }).join('');
 }
 Promise.all([fetch('data/site.json?v=' + Date.now()).then(r => r.json()), fetch('data/spares.json?v=' + Date.now()).then(r => r.json()).catch(() => ({ songs: [] }))]).then(([d, sp]) => {
   SONGS = d.songs.filter(s => !s.spare).concat(sp.songs.map(s => Object.assign(s, { spare: true }))); buildTracks(); buildCast(d.cast); buildEndings(d.endings);
