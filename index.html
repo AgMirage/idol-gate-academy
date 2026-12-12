@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idol Gate Academy</title>
+<meta name="claude:search" content="Companion website for the Idol Gate Academy story: a music player for its original soundtrack with lyrics, secrets and a favorites playlist, a cast gallery of 40 webtoon-style character profiles, and a world guide to the city, guilds and ranks. Dark purple and gold hunter-system look with an animated night sky full of glowing gate cracks.">
+<meta name="description" content="Idol Gate Academy: the soundtrack, the cast and the world. F-rank idol, secretly SSS. Sing. Stream. Raid.">
+<meta property="og:title" content="Idol Gate Academy">
+<meta property="og:description" content="F-rank idol, secretly SSS. Sing. Stream. Raid. The original soundtrack, the cast and the world.">
+<meta property="og:image" content="img/cover.jpg">
+<meta name="theme-color" content="#120828">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Cpolygon points=%2750,4 94,28 94,72 50,96 6,72 6,28%27 fill=%27%23140a2c%27 stroke=%27%23f3c65f%27 stroke-width=%276%27/%3E%3Ctext x=%2750%27 y=%2762%27 font-size=%2730%27 text-anchor=%27middle%27 fill=%27%23ffe6a6%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3ESSS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div id="ambient"></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="crest"><span>SSS</span></div>
+    <div>
+      <h1>Idol Gate Academy</h1>
+      <p class="tag">F-rank idol, secretly SSS. Sing. Stream. Raid.</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="music">Soundtrack</button>
+    <button class="tab" data-tab="cast">Cast</button>
+    <button class="tab" data-tab="world">The World</button>
+    <button class="tab" data-tab="endings">Endings</button>
+  </nav>
+</header>
+
+<main>
+  <!-- SOUNDTRACK -->
+  <section id="music" class="panel active">
+    <div class="listen-note"><b>New here?</b> Every song is sung by a character, to someone, and hides a secret. Peek at the <a href="#cast" data-go="cast">Cast</a> and <a href="#world" data-go="world">The World</a> first and the lyrics will hit harder.</div>
+    <div class="player" id="player">
+      <div class="stage-wrap">
+        <div id="stage" class="stage">
+          <img id="stageArt" alt="">
+          <video id="stageVid" muted loop playsinline preload="none"></video>
+          <canvas id="viz"></canvas>
+          <div class="stage-glow"></div>
+          <div class="stage-frame"><i></i><i></i><i></i><i></i></div>
+          <div class="live-chip"><span class="dot"></span>STARCAST</div>
+          <div id="lyricOverlay" class="lyric-overlay">
+            <div id="ovCur" class="ov-cur"></div>
+            <div id="ovNext" class="ov-next"></div>
+          </div>
+          <button id="lvBtn" class="stage-btn" title="Visualizer with lyrics">Visualizer + lyrics</button>
+          <button id="fsBtn" class="stage-btn fs" title="Full screen">⤢</button>
+          <button id="fsPrev" class="stage-btn fs-skip prev" title="Previous song">⏮</button>
+          <button id="fsNext" class="stage-btn fs-skip next" title="Next song">⏭</button>
+          <button id="animBtn" class="stage-btn anim" title="Pause or play the animation">❚❚ Animation</button>
+        </div>
+
+        <div class="now">
+          <div class="now-text">
+            <div id="nowGenre" class="genre"></div>
+            <h2 id="nowTitle">Idol Gate Academy</h2>
+            <div id="nowSinger" class="singer"></div>
+          </div>
+          <button id="secretBtn" class="secret-btn">Reveal the secret</button>
+        </div>
+        <div id="secretBox" class="secret-box"></div>
+
+        <div class="controls">
+          <button id="prevBtn" class="ctl" aria-label="Previous">⏮</button>
+          <button id="playBtn" class="ctl play" aria-label="Play">▶</button>
+          <button id="nextBtn" class="ctl" aria-label="Next">⏭</button>
+          <span id="tCur" class="time">0:00</span>
+          <div id="seek" class="seek"><div id="seekFill" class="seek-fill"></div><div id="seekKnob" class="seek-knob"></div></div>
+          <span id="tDur" class="time">0:00</span>
+          <button id="loopBtn" class="ctl small" title="Repeat: off">↻<span id="loopOne" class="loop-one">1</span></button>
+          <button id="shufBtn" class="ctl small" title="Shuffle">⤮</button>
+          <button id="favBtn" class="ctl small fav-now" title="Add to My playlist">☆</button>
+        </div>
+      </div>
+
+      <div class="lyrics-wrap">
+        <div class="lyrics-head">Lyrics <span id="syncNote" class="sync-note"></span></div>
+        <div id="lyrics" class="lyrics"></div>
+        <p class="lyr-note">The songs are AI-sung, so now and then a word or a line's timing may be a little off.</p>
+      </div>
+    </div>
+
+    <h3 class="section-title">The Playlist</h3>
+    <p class="order-note">Played in order, the soundtrack follows the school year: Rank Test, first raids, the Gate Break, the guild wars, the Star Festival and the finale. New songs drop as the story grows.</p>
+    <div class="song-search"><span class="ico">⌕</span><input id="songSearch" type="search" placeholder="Search songs by title, singer or lyrics" autocomplete="off" aria-label="Search songs"><button id="searchClear" title="Clear search" hidden>✕</button></div>
+    <div class="song-filters" data-for="tracks"></div>
+    <p class="spares-note" id="sparesNote" hidden>Songs that didn't make the main soundtrack: other versions, cut tracks and B-sides. Kept here in case one of them is your favorite. Spares aren't canon, so their lyrics and secrets may not match the story.</p>
+    <div id="tracks" class="tracks"></div>
+  </section>
+
+  <!-- CAST -->
+  <section id="cast" class="panel">
+    <div class="intro-card">
+      <h2>The Cast</h2>
+      <p>40 idols, rivals, teachers and things from beyond the gates. Tap anyone to open their profile.</p>
+      <div class="cast-tools"><div class="song-search cast-search"><span class="ico">⌕</span><input id="castSearch" type="search" placeholder="Search by name, guild, power or song" autocomplete="off" aria-label="Search the cast"><button id="castClear" title="Clear search" hidden>✕</button></div>
+      <select id="castSort" aria-label="Sort the cast"><option value="default">Default order</option><option value="faction">By guild</option><option value="az">A to Z</option><option value="za">Z to A</option><option value="young">Age: youngest first</option><option value="old">Age: oldest first</option></select></div>
+      <div id="castFilters" class="filters"></div>
+    </div>
+    <p id="castNone" class="cast-none" hidden>No one matches that search.</p>
+    <div id="castGrid" class="card-grid"></div>
+  </section>
+
+  <!-- WORLD -->
+  <section id="world" class="panel">
+    <div class="world-hero zoom">
+      <img src="img/bg-plaza.jpg" data-full="img/bg-plaza.jpg" loading="lazy" alt="The main plaza of Idol Gate Academy">
+      <div class="world-hero-text">
+        <h2>Welcome to Starhaven</h2>
+        <p>Twelve years ago the first Gates tore open over the world's cities. The only people who can fight what comes out are idols: Awakened whose singing and dancing turn into real magic. Every raid is livestreamed, and your fan count is your power.</p>
+      </div>
+    </div>
+
+    <div class="world-grid">
+      <article class="wcard"><h3>Gates</h3><p>Cracks in the sky that open into monster worlds. Beat the boss and the gate closes. If nobody clears it in time, it's a <b>Gate Break</b>, and the monsters spill into the city. Gates are ranked F to SSS, just like idols.</p></article>
+      <article class="wcard"><h3>Awakening</h3><p>Some people wake up one day with a voice that does things. A high note cuts, a drumbeat cracks the ground, a lullaby heals. Every idol has one signature <b>Stage Skill</b> that matches their style.</p></article>
+      <article class="wcard"><h3>Fans are power</h3><p>Every real fan adds a little strength. <b>Hype</b> is the live boost from thousands watching at once on <b>StarCast</b>, the app where every raid and stage is streamed with chat, fan counts and the ranking board. Hype fades when the stream ends.</p></article>
+      <article class="wcard"><h3>The Academy</h3><p>Three years, sorted into Class S, A, B, C and F. Every week has a streamed stage where fans vote live, and a training raid into a low-rank gate. The <b>Ranking Board</b> over the plaza shows the top 100. Astrid Hale has been #1 for two years straight.</p></article>
+    </div>
+
+    <h3 class="section-title">The Ranks</h3>
+    <div class="ranks"><span>F</span><span>E</span><span>D</span><span>C</span><span>B</span><span>A</span><span>S</span><span>SS</span><span class="sss">SSS</span></div>
+    <p class="order-note center">Measured at the Rank Test. Only three SSS idols have ever existed, and every one of them is retired or dead.</p>
+
+    <h3 class="section-title">The Guilds</h3>
+    <div class="guilds">
+      <article class="guild" style="--fc:#f0c75e"><h4>Crown Star</h4><small>Gold and white</small><p>The #1 guild. Polished, corporate, perfect. Big glossy pop-rock anthems. Led by Astrid Hale and CEO Evelyn Crane.</p></article>
+      <article class="guild" style="--fc:#ff5a4a"><h4>Wildfire</h4><small>Red and black</small><p>Rock rebels, loud and broke. Arena rock and pop punk. Dasha Orlova leads, Rafe Moreno fronts, Sloane Fox is the ace.</p></article>
+      <article class="guild" style="--fc:#ffb7d5"><h4>Silver Bell</h4><small>Silver and pastel pink</small><p>Sweet, pure-image idols. Sugary pop with something dark underneath. Genevieve Lowell is the center.</p></article>
+      <article class="guild" style="--fc:#a77bff"><h4>Nightshade</h4><small>Violet and black</small><p>Edgy raid mercenaries. Dark electropop and hip-hop. They take the hardest gates for the biggest clips. Led by Vesper Cole.</p></article>
+      <article class="guild" style="--fc:#6f8cff"><h4>Student Council</h4><small>Navy and gold</small><p>Academy-run. Keeps the rules and the ranking board. President Octavia Sterling.</p></article>
+      <article class="guild" style="--fc:#7ee0c3"><h4>Class F</h4><small>The old annex</small><p>Not a guild, but it acts like one: the misfits nobody signed. This is where you start.</p></article>
+    </div>
+
+    <h3 class="section-title">Starhaven</h3>
+    <p class="order-note center">Tap a place to see it full size.</p>
+    <div class="locs zoom">
+      <figure class="loc"><img class="fade" src="img/th/bg-academygate.jpg" data-full="img/bg-academygate.jpg" onload="this.classList.add('ok')" loading="lazy" alt="The Academy Gates"><figcaption><b>The Academy Gates</b>Where every first-year walks in, and where the cameras wait.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-plaza.jpg" data-full="img/bg-plaza.jpg" onload="this.classList.add('ok')" loading="lazy" alt="The Main Plaza"><figcaption><b>The Main Plaza</b>The Ranking Board hangs over it: the top 100, live, all day.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-grandstage.jpg" data-full="img/bg-grandstage.jpg" onload="this.classList.add('ok')" loading="lazy" alt="The Grand Stage"><figcaption><b>The Grand Stage</b>The main concert hall. Weekly stages, fan votes, and the Star Festival finale.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-gaterange.jpg" data-full="img/bg-gaterange.jpg" onload="this.classList.add('ok')" loading="lazy" alt="The Gate Range"><figcaption><b>The Gate Range</b>Caged training gates under the school, for weekly practice raids.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-classfannex.jpg" data-full="img/bg-classfannex.jpg" onload="this.classList.add('ok')" loading="lazy" alt="The Class F Annex"><figcaption><b>The Class F Annex</b>The crumbling old building where the school puts everyone it gave up on.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-rooftop.jpg" data-full="img/bg-rooftop.jpg" onload="this.classList.add('ok')" loading="lazy" alt="The Rooftop Deck"><figcaption><b>The Rooftop Deck</b>Practice space above the city. Best view of the cracks in the sky.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-practiceroom.jpg" data-full="img/bg-practiceroom.jpg" onload="this.classList.add('ok')" loading="lazy" alt="Practice Rooms"><figcaption><b>Practice Rooms</b>Mirrors, sweat and 3 a.m. choreography.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-cafeteria.jpg" data-full="img/bg-cafeteria.jpg" onload="this.classList.add('ok')" loading="lazy" alt="The Cafeteria"><figcaption><b>The Cafeteria</b>Where guild tables never mix.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-library.jpg" data-full="img/bg-library.jpg" onload="this.classList.add('ok')" loading="lazy" alt="The Library"><figcaption><b>The Library</b>Old gate records nobody is supposed to read.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-infirmary.jpg" data-full="img/bg-infirmary.jpg" onload="this.classList.add('ok')" loading="lazy" alt="The Infirmary"><figcaption><b>The Infirmary</b>Gate-sickness, sprained ankles and the nurse who knows too much.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-councilroom.jpg" data-full="img/bg-councilroom.jpg" onload="this.classList.add('ok')" loading="lazy" alt="Student Council Room"><figcaption><b>Student Council Room</b>Navy and gold, and a president keeping a list.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-directoroffice.jpg" data-full="img/bg-directoroffice.jpg" onload="this.classList.add('ok')" loading="lazy" alt="The Director's Office"><figcaption><b>The Director's Office</b>Fatherly smiles and locked drawers.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-crownstarlounge.jpg" data-full="img/bg-crownstarlounge.jpg" onload="this.classList.add('ok')" loading="lazy" alt="Crown Star Lounge"><figcaption><b>Crown Star Lounge</b>Gold and white. Members only.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-wildfiregarage.jpg" data-full="img/bg-wildfiregarage.jpg" onload="this.classList.add('ok')" loading="lazy" alt="Wildfire Garage"><figcaption><b>Wildfire Garage</b>Broke, loud, and the best amps in school.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-silverbellsalon.jpg" data-full="img/bg-silverbellsalon.jpg" onload="this.classList.add('ok')" loading="lazy" alt="Silver Bell Salon"><figcaption><b>Silver Bell Salon</b>Pastel pink, silver bells, perfect smiles.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-nightshadeden.jpg" data-full="img/bg-nightshadeden.jpg" onload="this.classList.add('ok')" loading="lazy" alt="Nightshade Den"><figcaption><b>Nightshade Den</b>Violet light and raid maps on every wall.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-starcaststudio.jpg" data-full="img/bg-starcaststudio.jpg" onload="this.classList.add('ok')" loading="lazy" alt="StarCast Studio"><figcaption><b>StarCast Studio</b>Every raid and every stage is streamed from here.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-neonstrip.jpg" data-full="img/bg-neonstrip.jpg" onload="this.classList.add('ok')" loading="lazy" alt="The Neon Strip"><figcaption><b>The Neon Strip</b>Downtown Starhaven: billboards, fans and idol cafes.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-monsterwall.jpg" data-full="img/bg-monsterwall.jpg" onload="this.classList.add('ok')" loading="lazy" alt="The Monster Wall"><figcaption><b>The Monster Wall</b>Where the city walls off the districts the gates took.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-gatedungeon.jpg" data-full="img/bg-gatedungeon.jpg" onload="this.classList.add('ok')" loading="lazy" alt="Inside a Gate"><figcaption><b>Inside a Gate</b>A monster world on the other side of the crack.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-gatebreak.jpg" data-full="img/bg-gatebreak.jpg" onload="this.classList.add('ok')" loading="lazy" alt="Gate Break"><figcaption><b>Gate Break</b>When nobody clears a gate in time.</figcaption></figure>
+      <figure class="loc"><img class="fade" src="img/th/bg-queenrealm.jpg" data-full="img/bg-queenrealm.jpg" onload="this.classList.add('ok')" loading="lazy" alt="The Queen's Realm"><figcaption><b>The Queen's Realm</b>A world with no music at all.</figcaption></figure>
+    </div>
+
+    <h3 class="section-title">Three ways to play</h3>
+    <div class="scen zoom">
+      <figure><img class="fade" src="img/th/scenario-f-rank-debut.jpg" data-full="img/scenario-f-rank-debut.jpg" onload="this.classList.add('ok')" loading="lazy" alt="F-Rank Debut"><figcaption><b>F-Rank Debut</b>A new first-year. The Rank Test reads F. Keep your real power hidden behind the low number, or break the machine on day one.</figcaption></figure>
+      <figure><img class="fade" src="img/th/scenario-gate-born.jpg" data-full="img/scenario-gate-born.jpg" onload="this.classList.add('ok')" loading="lazy" alt="Gate-Born"><figcaption><b>Gate-Born</b>You stepped out of a crack in an alley wearing a human shape and a voice you stole from someone's phone. Now you're enrolled.</figcaption></figure>
+      <figure><img class="fade" src="img/th/scenario-play-as-the-cast.jpg" data-full="img/scenario-play-as-the-cast.jpg" onload="this.classList.add('ok')" loading="lazy" alt="Play as the Cast"><figcaption><b>Play as the Cast</b>Become any of the 40 characters and live their secret story, starting the day it's closest to coming out.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ENDINGS -->
+  <section id="endings" class="panel">
+    <div class="intro-card">
+      <h2>Endings</h2>
+      <p>Every ending is locked here. You unlock them by playing the story.</p>
+    </div>
+    <div id="endGrid" class="end-grid"></div>
+  </section>
+</main>
+
+<div id="profile" class="profile" role="dialog" aria-modal="true"><div class="pf-card"></div></div>
+<div id="lightbox" class="lightbox"><img alt=""><button class="lb-close">✕</button><button id="lbPrev" class="lb-nav prev" aria-label="Previous">‹</button><button id="lbNext" class="lb-nav next" aria-label="Next">›</button><span id="lbCount" class="lb-count"></span></div>
+<audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
+<footer class="foot">Idol Gate Academy · a story on ooc.ai · music made with Gemini, art made with ChatGPT · site built with Claude</footer>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
