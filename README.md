@@ -17,3 +17,11 @@ Static site for GitHub Pages. Data-driven: all songs, cast and endings come from
 
 ## Endings
 `data-src/endings.json`: `[{"name": "...", "rarity": "SSR|SR|", "scenario": "F-Rank Debut"}]` (names only, locked cards).
+
+## Synced lyric timing
+
+Word timings come from Whisper (faster-whisper large-v3 on a demucs vocal stem), run on the Mac.
+Each mp3 gets a `<name>.json` with `{"duration": s, "words": [[start, end, "word"], ...]}`.
+Then: `python3 tools/align.py <song-id> <whisper.json>` writes `data-src/timing/<song-id>.json`
+and prints any lines Whisper didn't hear. Rebuild with `python3 tools/build.py`.
+If the recording skips a lyric line, delete it from `data-src/lyrics/<id>.txt` before aligning.
