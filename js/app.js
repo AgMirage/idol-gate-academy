@@ -509,6 +509,10 @@ let tx = null;
 lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
 lb.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) stepLB(dx < 0 ? 1 : -1); tx = null; });
 
+/* chorus previews on cast cards (shared player /js/nq-hook.js) */
+const NQ = window.NQHook || { add() {}, pill() { return ''; }, label() { return ''; }, setup() {} };
+NQ.setup({ ns: 'agmirage-idolgate', accent: '#ffb7d5', full: id => { const i = SONGS.findIndex(x => x.id === id); if (i < 0) return; closeProfile(); document.querySelector('.tab[data-tab="music"]').click(); load(i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+{ const st = document.createElement('style'); st.textContent = '.ccard .cc-body .nqh-pill{align-self:flex-start;margin-top:8px}.pf-songs .nqh-pill{margin:0 0 10px}'; document.head.appendChild(st); }
 const FACTION_COL = { 'Crown Star': '#f0c75e', 'Wildfire': '#ff5a4a', 'Silver Bell': '#ffb7d5', 'Nightshade': '#a77bff', 'Student Council': '#6f8cff', 'Class F': '#7ee0c3', 'Unsigned': '#5fd0ff', 'Transfer': '#bfe3ff', 'Academy staff': '#d9c7ff', 'Idol Association': '#9fb3d9', 'Nightfall': '#c9c9d6', 'Beyond the gates': '#ffd27a' };
 const FO = ['Crown Star', 'Wildfire', 'Silver Bell', 'Nightshade', 'Student Council', 'Class F', 'Unsigned', 'Transfer', 'Academy staff', 'Idol Association', 'Nightfall', 'Beyond the gates'];
 const nrm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -538,7 +542,7 @@ function buildCast(cast) {
       return h + `<button class="ccard" data-i="${c._i}" style="--fc:${FACTION_COL[c.faction] || '#d9c7ff'}">
         <span class="cc-art"><img class="fade" src="img/th/${c.img[0]}.jpg" onload="this.classList.add('ok')" alt="" loading="lazy"></span>
         <span class="cc-fac">${esc(c.faction)}</span>${n ? `<span class="cc-songs" title="${n} song${n > 1 ? 's' : ''}">♪ ${n}</span>` : ''}
-        <span class="cc-body"><b>${esc(c.name)}</b><small>${esc(roleLine(c))}</small></span></button>`;
+        <span class="cc-body"><b>${esc(c.name)}</b><small>${esc(roleLine(c))}</small>${n ? NQ.pill(songsOf(c)[0].s.id, NQ.label(songsOf(c)[0].s.id)) : ''}</span></button>`;
     }).join('');
     none.hidden = list.length > 0;
     grid.querySelectorAll('.ccard').forEach(b => b.onclick = () => openProfile(cast[+b.dataset.i], list));
@@ -572,7 +576,7 @@ function openProfile(c, list) {
         <dt>Age</dt><dd>${esc(String(c.ageText || c.age || '?'))}</dd>
         ${c.tag ? `<dt>In the story</dt><dd>${esc(c.tag)}</dd>` : ''}
       </dl>
-      ${songs.length ? `<div class="pf-songs"><div class="pf-sh">Songs</div>${songs.map(x => `<button data-i="${x.i}">▶ ${esc(x.s.title)}</button>`).join('')}</div>` : '<div class="pf-songs none">Songs coming soon.</div>'}
+      ${songs.length ? `<div class="pf-songs"><div class="pf-sh">Songs</div>${NQ.pill(songs[0].s.id, NQ.label(songs[0].s.id) + ' · chorus preview')}<br>${songs.map(x => `<button data-i="${x.i}">▶ ${esc(x.s.title)}</button>`).join('')}</div>` : '<div class="pf-songs none">Songs coming soon.</div>'}
       <div class="pf-nav"><button class="pf-prev">‹ Prev</button><button class="pf-next">Next ›</button></div>
     </div>`;
   const im = prof.querySelector('.pf-art img');
@@ -599,7 +603,7 @@ function buildEndings(list) {
     return `${gr.sc ? `<div class="end-head"><h3>${esc(gr.sc)}</h3><span>${gr.items.length} endings · ${tally}</span></div>` : ''}${gr.items.map(card).join('')}`; }).join('');
 }
 Promise.all([fetch('data/site.json?v=' + Date.now()).then(r => r.json()), fetch('data/spares.json?v=' + Date.now()).then(r => r.json()).catch(() => ({ songs: [] }))]).then(([d, sp]) => {
-  SONGS = d.songs.filter(s => !s.spare).concat(sp.songs.map(s => Object.assign(s, { spare: true }))); buildTracks(); buildCast(d.cast); buildEndings(d.endings);
+  SONGS = d.songs.filter(s => !s.spare).concat(sp.songs.map(s => Object.assign(s, { spare: true }))); buildTracks(); NQ.add(SONGS.filter(s => !s.spare).map(s => ({ id: s.id, title: s.title, who: s.singer, src: 'audio/' + s.id + '.mp3', lines: s.lines, secret: s.secret, voice: s.voice, art: 'img/th/' + s.art + '.jpg' }))); buildCast(d.cast); buildEndings(d.endings);
   const q = new URLSearchParams(location.search), qi = SONGS.findIndex(s => s.id === q.get('song'));
   const fsp = SONGS.findIndex(x => x.spare);
   load(qi >= 0 ? qi : 0, false);
